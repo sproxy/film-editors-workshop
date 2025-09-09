@@ -1,0 +1,6 @@
+volumes/minio/
+volumes/postgres/
+volumes/media/
+volumes/reports/
+**/__pycache__/
+.ipynb_checkpoints/

@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:02,500
+Hello from the Film Editors Workshop.
+
+2
+00:00:02,700 --> 00:00:05,500
+This is a synthetic test clip with bars and tone.
+
+3
+00:00:05,700 --> 00:00:09,500
+Use me to test subtitle sidecars and review exports.

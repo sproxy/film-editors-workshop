@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  workbench:
+    build: ./services/workbench
+    volumes:
+      - ./volumes/media:/media
+      - ./volumes/configs:/configs
+      - ./volumes/reports:/reports
+    stdin_open: true
+    tty: true
+
+  proxy-worker:
+    build: ./services/proxy-worker
+    volumes:
+      - ./volumes/media:/media
+      - ./volumes/reports:/reports
+    depends_on: [workbench]
+
+  whisper:
+    build: ./services/whisper
+    environment:
+      - WHISPER_MODEL=small
+      - WHISPER_BEAM_SIZE=5
+      - WHISPER_COMPUTE_TYPE=int8
+    ports: ["9000:9000"]
+    volumes:
+      - ./volumes/media:/media
+      - ./volumes/reports:/reports
+
+  handbrake:
+    image: jlesage/handbrake
+    ports: ["5800:5800"]
+    volumes:
+      - ./volumes/media:/storage
+      - ./volumes/reports:/config/logs
+
+  dailies-web:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./services/dailies-web/index.html:/usr/share/nginx/html/index.html:ro
